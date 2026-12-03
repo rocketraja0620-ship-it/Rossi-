@@ -1,0 +1,64 @@
+
+<h3>Paste Your Video Link</h3>
+<br>
+
+<input
+  type="url"
+  id="videoUrl"
+  placeholder="Paste YouTube / Instagram / TikTok link"
+>
+
+<button
+  type="button"
+  id="applyLinkBtn"
+  onclick="addVideoLink()"
+>
+  Apply Video Link
+</button>
+
+<p class="status" id="linkStatus">
+  Supports YouTube, Instagram and TikTok
+</p>
+
+<br>
+<script>
+function addVideoLink() {
+  const input = document.getElementById("videoUrl");
+  const status = document.getElementById("linkStatus");
+
+  const url = input.value.trim();
+
+  if (!url) {
+    status.textContent = "Please paste a video link!";
+    return;
+  }
+
+  try {
+    const parsed = new URL(url);
+    const host = parsed.hostname.toLowerCase();
+
+    const isYouTube =
+      host === "youtube.com" ||
+      host.endsWith(".youtube.com") ||
+      host === "youtu.be";
+
+    const isInstagram =
+      host === "instagram.com" ||
+      host.endsWith(".instagram.com");
+
+    const isTikTok =
+      host === "tiktok.com" ||
+      host.endsWith(".tiktok.com");
+
+    if (isYouTube || isInstagram || isTikTok) {
+      status.textContent =
+        "Link accepted! Ready for video processing.";
+    } else {
+      status.textContent =
+        "Please enter a YouTube, Instagram or TikTok link.";
+    }
+  } catch {
+    status.textContent = "Invalid video link!";
+  }
+}
+</script>
